@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bingöl Solhan Esmetas Yayla Balı</title>
+<meta name="description" content="Bingöl Solhan Esmetas Yayla Balı — doğal yayla balı. Çiçek, Çam ve Kestane balı."/>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#fff8ec;color:#3d2f1a}
+header{background:linear-gradient(135deg,#f5a400,#f7c948);padding:40px 20px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:10px 0 0;font-size:16px}
+main{max-width:900px;margin:0 auto;padding:20px}
+h2{color:#8a5a00}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ead9b0;border-radius:16px;padding:16px}
+.price{font-weight:700;font-size:20px}
+button{background:#f5a400;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+#cartBox{position:sticky;bottom:0;background:#fff;border-top:1px solid #ead9b0;padding:12px 20px}
+footer{padding:20px;text-align:center;color:#6b5a3a}
+a{color:#8a5a00}
+</style>
+</head>
+<body>
+<header>
+<h1>Bingöl Solhan Esmetas Yayla Balı</h1>
+<p>Yayladan sofranıza doğal bal</p>
+<p><a href="tel:+905438276462">Hemen ara: 0543 827 64 62</a></p>
+</header>
+
+<main>
+<h2>Ballarımız</h2>
+<div class="cards">
+<div class="card">
+<h3>Çiçek Balı</h3>
+<p>Yayla çiçeklerinden, hafif ve aromalı.</p>
+<p class="price">₺850 / kg</p>
+<button onclick="add('Çiçek Balı',850)">Sepete ekle</button>
+</div>
+<div class="card">
+<h3>Çam Balı</h3>
+<p>Salgı balı, yoğun ve koyu renkli.</p>
+<p class="price">₺950 / kg</p>
+<button onclick="add('Çam Balı',950)">Sepete ekle</button>
+</div>
+<div class="card">
+<h3>Kestane Balı</h3>
+<p>Kestane balı, hafif acımsı lezzet.</p>
+<p class="price">₺1200 / kg</p>
+<button onclick="add('Kestane Balı',1200)">Sepete ekle</button>
+</div>
+</div>
+
+<h2>İletişim</h2>
+<p>Sipariş için arayın: <a href="tel:+905438276462">0543 827 64 62</a></p>
+</main>
+
+<div id="cartBox">
+<b>Sepet:</b> <span id="cartText">Boş</span> — Toplam: ₺<span id="total">0</span>
+</div>
+
+<footer>© Bingöl Solhan Esmetas Yayla Balı</footer>
+
+<script>
+let cart=[],total=0;
+function add(name,price){cart.push(name);total+=price;render();}
+function render(){document.getElementById('cartText').textContent=cart.length?cart.join(', '):'Boş';document.getElementById('total').textContent=total.toLocaleString('tr-TR');}
+render();
+</script>
+</body>
+</html>
